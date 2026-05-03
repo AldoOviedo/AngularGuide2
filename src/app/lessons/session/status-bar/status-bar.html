@@ -1,0 +1,10 @@
+<div class="bar" [class.logged-in]="userService.isLoggedIn()">
+  @if (userService.isLoggedIn()) {
+    <span>
+      Welcome back, <strong>{{ userService.currentUser()?.name }}</strong>
+      ({{ userService.currentUser()?.role }})
+    </span>
+  } @else {
+    <span>Not logged in</span>
+  }
+</div>

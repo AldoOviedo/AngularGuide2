@@ -1,0 +1,16 @@
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+.panel h4 {
+  margin: 0 0 0.75rem;
+  color: var(--teal-dark);
+}
+
+.panel button {
+  margin-right: 0.5rem;
+  margin-top: 0.5rem;
+}

@@ -1,0 +1,45 @@
+<h2>Lesson 02 — Property and event bindings, wider menu</h2>
+
+<section>
+  <h3>Demo 1 — [disabled] tied to input state</h3>
+  <p>The submit button is disabled until the input has text.</p>
+  <input
+    type="text"
+    [value]="inputValue()"
+    (input)="onInputChange($event)"
+    placeholder="Type something..."
+  />
+  <button [disabled]="inputValue() === ''" (click)="onSubmit()">
+    Submit
+  </button>
+</section>
+
+<hr />
+
+<section>
+  <h3>Demo 2 — [class.active] toggle</h3>
+  <p>Click the box to toggle its class.</p>
+  <div class="box" [class.active]="isActive()" (click)="toggleActive()">
+    Currently {{ isActive() ? 'active' : 'inactive' }} — click me
+  </div>
+</section>
+
+<hr />
+
+<section>
+  <h3>Demo 3 — Beyond click: hover and key events</h3>
+  <p>Hover over the box, or press Enter in the input.</p>
+  <div
+    class="hover-box"
+    (mouseenter)="isHovered.set(true)"
+    (mouseleave)="isHovered.set(false)"
+  >
+    {{ isHovered() ? 'Hovered!' : 'Not hovered' }}
+  </div>
+  <input
+    type="text"
+    placeholder="Type and press Enter..."
+    (keyup.enter)="onEnterPressed($event)"
+  />
+  <p>Last value submitted via Enter: <strong>{{ enterPressedValue() }}</strong></p>
+</section>

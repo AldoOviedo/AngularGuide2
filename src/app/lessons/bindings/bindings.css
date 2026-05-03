@@ -1,0 +1,30 @@
+.box {
+  width: 220px;
+  padding: 1rem;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.box.active {
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal);
+}
+
+.hover-box {
+  width: 220px;
+  padding: 1rem;
+  background: white;
+  border: 1px dashed var(--teal-light);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  color: var(--ink-soft);
+}
+
+button {
+  margin-right: 0.5rem;
+}

@@ -1,0 +1,49 @@
+<p>control-flow works!</p>
+<button (click)="toggleMessage()">Show or hide message</button>
+<p [hidden]="showMessage()">SHow or Hide me</p>
+
+<section>
+  <h3>Demo 1 — if toggle</h3>
+  <button (click)="toggleMessage()">
+    {{ showMessage() ? 'Hide' : 'Show' }} message
+  </button>
+
+  @if (showMessage()) {
+    <p class="message">This paragraph only exists in the DOM when showMessage is true.</p>
+  }
+</section>
+
+<section>
+  <h3>Demo 2 </h3>
+  @if (ifLoggedIn()) {
+    <p>Hello {{userName()}} you are logged in </p>
+  } @else {
+    <p>You are not logged in </p>
+  }
+  <button (click)="login()">Login</button>
+  <button (click)="logout()">Logout</button>
+</section>
+
+<section>
+  <h3>Demo 3 — for over a list</h3>
+  <p>{{ cars().length }} cars in the garage.</p>
+
+  @if (cars().length === 0) {
+    <p><em>No cars left. The garage is empty.</em></p>
+  } @else {
+    <ul class="car-list">
+      @for (car of cars(); track car.id) {
+        <li>
+          <strong>{{ car.year }} {{ car.make }} {{ car.model }}</strong>
+          — {{ car.color }}
+          <button (click)="removeCar(car.id)">Remove</button>
+
+        </li>
+      }
+    </ul>
+  }
+
+</section>
+
+<button (click)="removeOldCars()">Remove old cars</button>
+

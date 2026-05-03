@@ -1,0 +1,11 @@
+<div class="panel">
+  <h4>Login panel</h4>
+  @if (userService.isLoggedIn()) {
+    <p>Logged in as {{ userService.currentUser()?.name }}</p>
+    <button (click)="userService.logout()">Log out</button>
+  } @else {
+    <p>Choose a user to log in as:</p>
+    <button (click)="userService.login('Aldo', 'admin')">Log in as Aldo (admin)</button>
+    <button (click)="userService.login('Hilary', 'customer')">Log in as Hilary (customer)</button>
+  }
+</div>

@@ -1,0 +1,31 @@
+<p>garage works!</p>
+
+<h2>Lesson 05 — Parent and child components</h2>
+
+<section>
+  <h3>The garage ({{ cars().length }} cars)</h3>
+
+  @if (cars().length === 0) {
+    <p><em>The garage is empty. Add a car below.</em></p>
+  } @else {
+    <div class="car-grid">
+      @for (car of cars(); track car.id) {
+        <app-car-card [car]="car" (remove)="removeCar($event)"/>
+      }
+    </div>
+  }
+</section>
+
+<hr />
+
+<section>
+  <h3>Add a new car</h3>
+  <div class="add-form">
+    <input type="text" [(ngModel)]="newMake" placeholder="Make (e.g. Mazda)" />
+    <input type="text" [(ngModel)]="newModel" placeholder="Model (e.g. MX-5)" />
+    <input type="number" [(ngModel)]="newYear" placeholder="Year" />
+    <input type="text" [(ngModel)]="newColor" placeholder="Color" />
+    <button (click)="addCar()">Add to garage</button>
+  </div>
+</section>
+

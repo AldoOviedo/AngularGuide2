@@ -1,0 +1,40 @@
+<h2>Lesson 04 — Two-way binding, three ways</h2>
+
+<section>
+  <h3>Demo 1 — Manual two-way ([value] + (input))</h3>
+  <p>What you've been doing. Verbose but explicit.</p>
+  <input
+    type="text"
+    [value]="manualValue()"
+    (input)="onManualInput($event)"
+    placeholder="Type something..."
+  />
+  <p>You typed: <strong>{{ manualValue() }}</strong></p>
+</section>
+
+<hr />
+
+<section>
+  <h3>Demo 2 — [(ngModel)] with a plain property</h3>
+  <p>Classic Angular shortcut. One line in the template, no method needed.</p>
+  <input
+    type="text"
+    [(ngModel)]="ngModelValue"
+    placeholder="Type something..."
+  />
+  <p>You typed: <strong>{{ ngModelValue }}</strong></p>
+</section>
+
+<hr />
+
+<section>
+  <h3>Demo 3 — model() signal</h3>
+  <p>Modern signals-aware two-way. Combines [(ngModel)] with signal reactivity.</p>
+  <input
+    type="text"
+    [(ngModel)]="signalModelValue"
+    placeholder="Type something..."
+  />
+  <p>You typed: <strong>{{ signalModelValue() }}</strong></p>
+</section>
+

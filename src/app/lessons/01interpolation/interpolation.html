@@ -1,0 +1,41 @@
+<section>
+  <h3>Demo 1 — Interpolation only</h3>
+  <p>The current time is: {{ currentTime() }}</p>
+  <button (click)="getCurrentTime()">Refresh time</button>
+</section>
+
+<section>
+  <h3>Demo 2 — Property binding only</h3>
+  <h4 [style.color]="headingColor()">This heading changes color</h4>
+  <button (click)="headingColor.set('red')">Make it red</button>
+  <button (click)="headingColor.set('blue')">Make it blue</button>
+  <button (click)="headingColor.set('black')">Reset</button>
+</section>
+
+<section>
+  <h3>Demo 3 — Event binding only</h3>
+  <p>You've clicked the button {{ count() }} times.</p>
+  <button (click)="addToCount()">Click me</button>
+</section>
+
+
+<div>
+  <p>----------------------------------------------------------</p>
+  <input
+    type="text"
+    [value]="currentInput()"
+    (input)="onInputChange($event)"
+    placeholder="Type something..."
+  />
+
+  <button (click)="onSubmit()">Submit</button>
+
+  <p>Currently Typing: {{currentInput()}}</p>
+
+  <p>You submitted: {{ submittedValue() }}</p>
+</div>
+
+
+<button [disabled]="!buttonswitch()">Show or hide me </button>
+<button (click)="buttonSwitcher()">show Hidden BUtton</button>
+

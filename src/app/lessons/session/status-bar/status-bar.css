@@ -1,0 +1,14 @@
+.bar {
+  padding: 0.75rem 1rem;
+  background: var(--cream-darker);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.bar.logged-in {
+  background: var(--teal-pale);
+  border-color: var(--teal-light);
+  color: var(--teal-dark);
+}
