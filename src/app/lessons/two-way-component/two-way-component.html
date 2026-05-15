@@ -1,1 +1,19 @@
-<p>two-way-component works!</p>
+<h2>Lesson 07 — Two-way bound component inputs with model()</h2>
+
+<p>The parent owns the count signal. The child has +/- buttons that mutate it. Both stay synced through <code>[(value)]</code>.</p>
+
+<section>
+  <h3>Parent's view of the count</h3>
+  <p class="big-number">{{ parentCount() }}</p>
+
+  <button (click)="resetCount()">Reset to 0</button>
+  <button (click)="doubleCount()">Double it</button>
+  <button (click)="parentCount.set(100)">Set to 100</button>
+</section>
+
+<hr />
+
+<section>
+  <h3>Child component (counter-control)</h3>
+  <app-counter-control [(childCount)]="parentCount" />
+</section>

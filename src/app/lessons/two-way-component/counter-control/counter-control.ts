@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, model} from '@angular/core';
 
 @Component({
   selector: 'app-counter-control',
@@ -6,4 +6,15 @@ import { Component } from '@angular/core';
   templateUrl: './counter-control.html',
   styleUrl: './counter-control.css',
 })
-export class CounterControl {}
+export class CounterControl {
+  childCount = model.required<number>();
+
+  increment() {
+    this.childCount.update(v => v + 1);
+  }
+
+  decrement() {
+    this.childCount.update(v => v - 1);
+  }
+
+}

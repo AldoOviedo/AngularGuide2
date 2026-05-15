@@ -13,19 +13,26 @@ export class UserService {
 
 
    //signal shared across components via service
-   currentUser = signal<User | null>(null);
-
+  currentUser = signal<User | null>(this.loadFromStorage());
    login(name: string, role: 'admin' | 'customer'){
-     this.currentUser.set({name, role})
+     const user: User = { name, role };
+     this.currentUser.set(user);
+     localStorage.setItem('currentUser', JSON.stringify(user));
    }
 
   logout() {
     this.currentUser.set(null);
+    localStorage.removeItem('currentUser');
   }
+
 
   isLoggedIn() {
     return this.currentUser() !== null;
   }
 
+  private loadFromStorage(): User | null {
+    const raw = localStorage.getItem('currentUser');
+    return raw ? JSON.parse(raw) : null;
+  }
 
 }
